@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f6f7fb;
+  --card: #ffffff;
+  --fg: #0f172a;
+  --muted: #5b6678;
+  --line: #e3e8f0;
+  --soft: #eef1f7;
+  --brand: #4338ca;
+  --brand-fg: #ffffff;
+}
+
+.dark {
+  --bg: #0a0e17;
+  --card: #111827;
+  --fg: #e6e9f0;
+  --muted: #9aa6ba;
+  --line: #1f2a3d;
+  --soft: #172033;
+  --brand: #8b93ff;
+  --brand-fg: #0a0e17;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-soft: var(--soft);
+  --color-brand: var(--brand);
+  --color-brand-fg: var(--brand-fg);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+html {
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Rich lesson content rendered from parsed Word / Markdown documents */
+.prose-lesson {
+  line-height: 1.7;
+  font-size: 1.02rem;
+}
+.prose-lesson h1,
+.prose-lesson h2,
+.prose-lesson h3,
+.prose-lesson h4 {
+  font-weight: 650;
+  margin: 1.4em 0 0.5em;
+  line-height: 1.25;
+}
+.prose-lesson h3 { font-size: 1.15rem; }
+.prose-lesson p { margin: 0.8em 0; }
+.prose-lesson ul { list-style: disc; padding-left: 1.4rem; margin: 0.8em 0; }
+.prose-lesson ol { list-style: decimal; padding-left: 1.4rem; margin: 0.8em 0; }
+.prose-lesson li { margin: 0.25em 0; }
+.prose-lesson a { color: var(--brand); text-decoration: underline; }
+.prose-lesson img { max-width: 100%; height: auto; border-radius: 10px; margin: 1em 0; }
+.prose-lesson table { width: 100%; border-collapse: collapse; margin: 1em 0; font-size: 0.95rem; display: block; overflow-x: auto; }
+.prose-lesson th,
+.prose-lesson td { border: 1px solid var(--line); padding: 0.5rem 0.7rem; text-align: left; }
+.prose-lesson th { background: var(--soft); }
+.prose-lesson blockquote { border-left: 3px solid var(--brand); padding-left: 1rem; color: var(--muted); margin: 1em 0; }
+.prose-lesson iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 10px; margin: 1em 0; }
+.prose-lesson code { background: var(--soft); padding: 0.1em 0.35em; border-radius: 4px; font-size: 0.9em; }
